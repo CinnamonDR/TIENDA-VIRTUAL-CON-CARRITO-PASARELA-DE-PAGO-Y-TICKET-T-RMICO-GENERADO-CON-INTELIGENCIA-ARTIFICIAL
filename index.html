@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova | AI Hardware Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">TECH<span>NOVA</span></div>
+    <div class="nav-tools">
+        <button class="cart-trigger" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span> Items
+        </button>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Hardware de Próxima Generación</h1>
+    <p>Seleccionado por IA para el máximo rendimiento profesional.</p>
+</header>
+
+<div class="main-container">
+    <main id="productos-grid" class="products-grid">
+        </main>
+</div>
+
+<div id="sidebar-cart" class="cart-drawer">
+    <div class="drawer-header">
+        <h2>Tu Carrito</h2>
+        <button onclick="toggleCart()" class="btn-close">×</button>
+    </div>
+    <div id="lista-carrito" class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="total-row">
+            <span>Total:</span>
+            <span id="total-precio">$0.00</span>
+        </div>
+        <button class="btn-checkout" onclick="abrirCheckout()">Finalizar Compra</button>
+    </div>
+</div>
+
+<div id="modal-pago" class="modal">
+    <div class="modal-content">
+        <h2>Detalles de Envío</h2>
+        <form id="form-compra">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <input type="text" id="direccion" placeholder="Dirección exacta" required>
+            <select id="metodo-pago">
+                <option value="card">💳 Tarjeta de Crédito</option>
+                <option value="paypal">🅿️ PayPal</option>
+            </select>
+            <button type="submit" class="btn-confirm">Procesar Pago</button>
+            <button type="button" class="btn-cancel" onclick="cerrarCheckout()">Regresar</button>
+        </form>
+    </div>
+</div>
+
+<div id="ticket-container" class="modal">
+    <div class="ticket-thermal">
+        <div id="ticket-content"></div>
+        <button class="btn-add" onclick="location.reload()">Cerrar y Nueva Compra</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
